@@ -3,10 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=./index.html.html">
-  <title>Redirecting…</title>
+  <title>RegieeeMalicayyPortyyy</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    iframe { display: block; width: 100%; height: 100%; height: 100dvh; border: 0; }
+  </style>
 </head>
 <body>
-  <p>Redirecting to the site… <a href="./index.html.html">Continue</a></p>
+  <iframe id="portfolio" src="./index.html.html" title="RegieeeMalicayyPortyyy portfolio" onload="enableMobileGallery()"></iframe>
+  <noscript><p><a href="./index.html.html">Continue to the portfolio</a></p></noscript>
+  <script>
+    function enableMobileGallery() {
+      const page = document.getElementById('portfolio').contentDocument;
+      if (!page) return;
+      const mobileGalleryStyles = page.createElement('style');
+      mobileGalleryStyles.textContent = `
+        @media (max-width: 600px) {
+          .film-strip {
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            transform: none;
+            touch-action: pan-x;
+          }
+          .film-track {
+            width: max-content;
+            animation: none !important;
+            transform: none !important;
+          }
+          .film-sequence[aria-hidden="true"] { display: none; }
+          .film-sequence { padding: 18px 14px; }
+          .fact { flex-basis: clamp(150px, 70vw, 220px); }
+          .film-strip::after { display: none; }
+        }
+      `;
+      page.head.appendChild(mobileGalleryStyles);
+    }
+  </script>
 </body>
 </html>
